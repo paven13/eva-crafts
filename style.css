@@ -50,7 +50,7 @@ h2 { font-size: clamp(38px, 5.4vw, 84px); }
 .hero__title { font-size: min(10.4vw, 15.8svh, 176px); line-height: 1.06; }
 .line { display: block; overflow: clip; white-space: nowrap; }
 .line > span { display: inline-block; }
-.hero__title small { font-size: .2em; margin-left: .45em; color: var(--teal); }
+.hero__title small { font-size: max(.2em, 11px); margin-left: .45em; color: var(--teal); }
 .hero__foot { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .stage { position: absolute; inset: 0; z-index: 1; }
 .cut { position: absolute; }
@@ -106,7 +106,7 @@ h2 { font-size: clamp(38px, 5.4vw, 84px); }
 .occasions h2 { color: var(--cream); font-size: clamp(28px, 2.6vw, 40px); margin-bottom: 28px; }
 .occasions__grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
 .occasions__list { display: grid; justify-items: start; }
-.occasion { padding: 4px 0; border: 0; background: none; color: #92c2ba; font: 400 clamp(40px, min(5.4vw, 8.4svh), 84px)/1.12 var(--display); text-transform: uppercase; text-align: left; cursor: pointer; transition: color .2s; }
+.occasion { min-height: 44px; padding: 4px 0; border: 0; background: none; color: #92c2ba; font: 400 clamp(40px, min(5.4vw, 8.4svh), 84px)/1.12 var(--display); text-transform: uppercase; text-align: left; cursor: pointer; transition: color .2s; }
 .occasion:hover, .occasion[aria-pressed="true"] { color: #fff; }
 .occasion[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 8px; }
 .occasions__gifts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
@@ -131,14 +131,15 @@ h2 { font-size: clamp(38px, 5.4vw, 84px); }
 .sheet .price { margin: 8px 0 14px; font-weight: 600; }
 .sheet label { display: block; margin: 20px 0 8px; font-weight: 600; }
 .sheet textarea { width: 100%; padding: 14px; border: 1.5px solid #dcc9bd; border-radius: 14px; background: #fff; font-size: 16px; line-height: 1.45; resize: vertical; }
-.sheet .btn { width: 100%; margin-top: 14px; }
+.sheet .btn { width: 100%; margin-top: 14px; padding-inline: 12px; text-align: center; }
 .hint { margin-top: 10px; font-size: 15px; color: var(--soft); }
-.close { position: absolute; top: 14px; right: 14px; width: 46px; height: 46px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--cream); cursor: pointer; }
+.close { position: sticky; z-index: 1; top: 14px; margin: 14px 14px -60px auto; width: 46px; height: 46px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--cream); cursor: pointer; }
 .close:hover { color: var(--berry); }
 
 @media (max-width: 1000px) {
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .head, .letters__head { grid-template-columns: 1fr; }
+  .letters, .order { padding-top: 88px; } /* headings clear the nav when a menu link lands here */
   .nav__bar { height: 64px; grid-template-columns: 1fr auto auto; gap: 8px; }
   .logo { order: -1; font-size: 28px; }
   .nav__toggle { display: block; min-height: 44px; padding: 8px 12px; margin-right: -12px; border: 0; background: none; font-weight: 600; font-size: 16px; cursor: pointer; }
@@ -149,10 +150,10 @@ h2 { font-size: clamp(38px, 5.4vw, 84px); }
   .occasions__list { grid-template-columns: repeat(2, auto); justify-content: start; column-gap: 32px; }
 }
 /* upright screens: words first, gifts underneath */
-@media (max-width: 767px), (max-aspect-ratio: 1/1) {
-  .hero { display: block; padding: 116px 0 0; }
+@media (max-aspect-ratio: 1/1) {
+  .hero { display: block; padding: 100px 0 0; }
   .hero__title { font-size: min(17.4vw, 13svh); }
-  .stage { position: relative; inset: auto; height: max(300px, calc(100svh - 116px - 4.3 * min(17.4vw, 13svh) - 96px)); margin-top: 18px; }
+  .stage { position: relative; inset: auto; height: max(min(68vw, 300px), calc(100svh - 100px - 4.3 * min(17.4vw, 13svh) - 96px)); margin-top: 18px; }
   .cut--rosette, .cut--house, .cut--heart { display: none; }
   .cut--panda { width: min(38%, 300px); left: 3%; right: auto; bottom: 4%; }
   .cut--mug { width: min(27%, 215px); left: 39%; right: auto; top: auto; bottom: 4%; }
@@ -162,23 +163,53 @@ h2 { font-size: clamp(38px, 5.4vw, 84px); }
   .occasions__gifts { gap: 12px; }
   .occasions__list { column-gap: 24px; }
   .occasion { font-size: min(8.4vw, 40px); }
+  .card__name { font-size: 16px; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gut) * -1); padding: 4px var(--gut); scrollbar-width: none; }
+  .chip { flex: none; }
+  .grid { gap: 26px 12px; }
+  .letters { min-height: 0; }
+  .letters__track img { height: min(400px, 70svh); }
+  .foot__row { display: grid; justify-items: start; gap: 4px; padding-top: 28px; border-top: 1px solid rgb(255 255 255 / .35); }
+  .foot__row span { margin-bottom: 4px; font: 400 28px/1.2 var(--display); text-transform: uppercase; color: var(--cream); }
+  .sheet__in { grid-template-columns: 2fr 3fr; }
+}
+/* phones held upright */
+@media (max-width: 559px) {
+  h2 { font-size: min(9.6vw, 38px); }
   .hero__foot .btn { flex: 1; padding-inline: 8px; font-size: 16px; white-space: nowrap; }
   .hero__title small { margin-left: .3em; }
   .cut--panda { width: 47%; left: 1%; }
   .cut--mug { width: 32%; left: 40%; }
   .cut--bouquet { width: 45%; right: -9%; bottom: 12%; }
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 12px; }
-  .card__name { font-size: 16px; }
-  .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gut) * -1); padding: 4px var(--gut); scrollbar-width: none; }
-  .chip { flex: none; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .occasions .card__name { font-size: 15px; }
+  .occasions .price { font-size: clamp(13px, 4.1vw, 16px); }
   .order__grid { grid-template-columns: 1fr; }
   .order__photo { order: 2; }
-  .letters { min-height: 0; padding-top: 72px; }
-  .letters__track img { height: 400px; }
   .sheet__in { grid-template-columns: 1fr; }
-  .sheet__in > img { min-height: 0; height: 260px; }
+  .sheet__in > img { min-height: 0; height: min(260px, 28svh); }
   .sheet__text { padding: 24px 20px; }
   .sheet h2 { font-size: 32px; }
 }
+/* phones held sideways: everything has to fit a very short screen */
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .hero { padding: 80px 0 16px; }
+  .hero__title { font-size: min(10.4vw, calc((100svh - 168px) / 4.3)); }
+  .hero__foot { margin-top: 16px; }
+  .stage { top: 64px; }
+  .cut--heart { width: min(15vw, 30svh); top: 6%; }
+  .cut--rosette { top: 4%; }
+  .cut--bouquet { width: min(17vw, 34svh); top: 12%; }
+  .cut--panda { width: min(18vw, 38svh); }
+  .nav__links.open { flex-direction: row; gap: 32px; padding-block: 8px; }
+  .occasions__list { grid-template-columns: repeat(3, auto); }
+  .occasion { font-size: 32px; }
+  .sheet__in > img { position: sticky; top: 0; min-height: 0; height: calc(100dvh - 32px); }
+  .sheet__text { padding: 24px 72px 24px 24px; } /* keeps the message clear of the close button */
+  .sheet h2 { padding-right: 0; }
+  .sheet h2 { font-size: 32px; }
+}
+@media (max-width: 700px) and (max-height: 500px) and (min-aspect-ratio: 1/1) { .hero__foot .btn--line { display: none; } } /* no room beside the gifts; the nav has the same button */
+@media (max-width: 299px) { .hero__title { font-size: 16.6vw; } }
 @media (max-width: 379px) { .nav__cta { display: none; } } /* the hero and footer still carry it */
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

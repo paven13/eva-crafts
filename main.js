@@ -133,8 +133,8 @@ if (window.gsap && window.ScrollTrigger) {
     return () => { gsap.ticker.remove(raf); lenis?.destroy(); lenis = undefined; };
   });
 
-  // letters slide sideways while the section holds; phones and reduced motion swipe instead
-  mm.add("(prefers-reduced-motion: no-preference) and (min-width: 768px)", () => {
+  // letters slide sideways while the section holds; phones (either way up) and reduced motion swipe instead
+  mm.add("(prefers-reduced-motion: no-preference) and (min-width: 768px) and (min-height: 600px)", () => {
     const track = $(".letters__track");
     const view = $(".letters__view");
     const far = () => track.scrollWidth - view.clientWidth;
