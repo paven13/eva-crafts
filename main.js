@@ -112,17 +112,13 @@ if (window.gsap && window.ScrollTrigger) {
     const raf = (t) => lenis?.raf(t * 1000);
     gsap.ticker.add(raf);
 
-    // hero: words rise, gifts drop in, then float
+    // hero: words rise, gifts pop up in place, then float
     gsap.timeline({ defaults: { ease: "power3.out" } })
       .from(".line > span", { yPercent: 110, duration: 0.9, stagger: 0.09 })
       .from(".hero__foot", { y: 20, autoAlpha: 0, duration: 0.5 }, "-=0.45")
-      .from(".cut img", { y: -120, rotation: () => gsap.utils.random(-28, 28), scale: 0.6, autoAlpha: 0, duration: 1, ease: "back.out(1.5)", stagger: 0.08 }, 0.25)
+      .from(".cut img", { rotation: () => gsap.utils.random(-14, 14), scale: 0.4, autoAlpha: 0, duration: 0.8, ease: "power3.out", stagger: 0.08 }, 0.25)
       .add(() => gsap.utils.toArray(".cut img").forEach((el, i) =>
-        gsap.to(el, { y: i % 2 ? 12 : -12, rotation: i % 2 ? 2.5 : -2.5, duration: 2.6 + i * 0.3, ease: "sine.inOut", yoyo: true, repeat: -1 })));
-
-    // each gift leaves at its own speed as the hero scrolls away
-    gsap.utils.toArray(".cut").forEach((el, i) =>
-      gsap.to(el, { yPercent: -25 - i * 14, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } }));
+        gsap.to(el, { y: i % 2 ? 7 : -7, rotation: i % 2 ? 2 : -2, duration: 2.6 + i * 0.3, ease: "sine.inOut", yoyo: true, repeat: -1 })));
 
     gsap.utils.toArray(".reveal").forEach((el) =>
       gsap.from(el, { clipPath: "inset(0 0 100% 0)", y: 40, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } }));
